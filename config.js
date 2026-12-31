@@ -3,6 +3,6 @@
    key: the PUBLISHABLE key, which starts with sb_publishable_
    Never put the secret key here: everyone can read this file. */
 window.SGL_CONFIG = {
-  url: '',
-  key: ''
+  url: 'https://tjrbyzubllfvswmedemx.supabase.co/rest/v1/',
+  key: 'sb_publishable_eOtR9a4RMWGP4P4Jmldyyg_h3EFkJyA'
 };
