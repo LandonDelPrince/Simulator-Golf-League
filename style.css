@@ -1114,3 +1114,5 @@ table.lb .lb-tog { display: none; }
 html::before { inset: -25vh 0 -25vh 0; }
 html:not(.loaded) body > :is(header, main, #seasonbar) { opacity: 0; animation: splash-show 0s 10s forwards; }
 @keyframes splash-show { to { opacity: 1; } }
+/* "Saved" stays out of sight; the pill shows only while saving or when something is wrong */
+#status.pill.ok { display: none; }
