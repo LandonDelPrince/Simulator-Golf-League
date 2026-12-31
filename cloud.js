@@ -9,7 +9,9 @@
   // the dashboard shows the address with /rest/v1/ on the end in places; only the part before it is wanted
   const base = cfg.url.trim().replace(/\/+$/, '').replace(/\/(rest|auth)\/v1$/, '');
   const sb = window.supabase.createClient(base, cfg.key);
-  let signedIn = false;
+  // signIn: false in config.js lets anyone with the link edit (the database policy has to allow it too)
+  const open = cfg.signIn === false;
+  let signedIn = open;
 
   const must = (r) => { if (r.error) throw r.error; return r.data; };
   const meta = { fromCache: false };
@@ -36,7 +38,7 @@
   // The database is the truth: a browser's saved copy must never overwrite it on load.
   const start = App.initStorage;
   App.initStorage = async () => {
-    try { signedIn = !!(await sb.auth.getSession()).data.session; } catch (e) { signedIn = false; }
+    try { signedIn = open || !!(await sb.auth.getSession()).data.session; } catch (e) { signedIn = open; }
     try { localStorage.removeItem('sgl.dirty.v1'); if (!signedIn) localStorage.removeItem('sgl.state.v1'); } catch (e) { /* storage blocked */ }
     return start();
   };
@@ -70,7 +72,7 @@
   const settings = App.act.openSettings;
   App.act.openSettings = (from) => {
     settings(from);
-    const menu = document.querySelector('#modal .set-menu'); if (!menu) return;
+    const menu = document.querySelector('#modal .set-menu'); if (!menu || open) return;
     menu.insertAdjacentHTML('beforeend', '<button type="button" class="btn sm hbtn warn" id="si-out">Sign Out</button>');
     menu.querySelector('#si-out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
   };
