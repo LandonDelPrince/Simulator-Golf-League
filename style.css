@@ -1109,3 +1109,8 @@ table.lb .lb-tog { display: none; }
 /* seven menu items still fit one screen */
 .modal:has(.set-head) .set-menu { gap: 6px; }
 .modal:has(.set-head) .set-item { padding: 6px 14px; }
+/* phones: the splash reaches past the screen edges, and the page stays unseen behind it, so nothing
+   shows under the browser's bottom bar while it plays (the 10s animation is a fallback) */
+html::before { inset: -25vh 0 -25vh 0; }
+html:not(.loaded) body > :is(header, main, #seasonbar) { opacity: 0; animation: splash-show 0s 10s forwards; }
+@keyframes splash-show { to { opacity: 1; } }
