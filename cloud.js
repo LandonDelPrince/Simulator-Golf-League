@@ -6,7 +6,9 @@
   const cfg = window.SGL_CONFIG || {};
   if (window.claude || !cfg.url || !cfg.key || !window.supabase) return; // inside Claude, or not set up yet
   const App = window.App, { esc } = window.GC;
-  const sb = window.supabase.createClient(cfg.url.replace(/\/+$/, ''), cfg.key);
+  // the dashboard shows the address with /rest/v1/ on the end in places; only the part before it is wanted
+  const base = cfg.url.trim().replace(/\/+$/, '').replace(/\/(rest|auth)\/v1$/, '');
+  const sb = window.supabase.createClient(base, cfg.key);
   let signedIn = false;
 
   const must = (r) => { if (r.error) throw r.error; return r.data; };
